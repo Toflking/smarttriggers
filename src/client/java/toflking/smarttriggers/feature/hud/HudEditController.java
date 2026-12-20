@@ -2,7 +2,7 @@ package toflking.smarttriggers.feature.hud;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLMouse;
 import toflking.smarttriggers.core.config.ConfigIO;
 import toflking.smarttriggers.core.config.ModConfig;
 import toflking.smarttriggers.feature.hud.config.HudElementConfig;
@@ -250,13 +250,13 @@ public class HudEditController {
    }
 
     public boolean isLmbDown() {
-        long handle = mc.getWindow().handle();
-        return GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+        return (SDLMouse.SDL_GetMouseState(null, null)
+                & SDLMouse.SDL_BUTTON_LMASK) != 0;
     }
 
     public boolean isRmbDown() {
-       long handle = mc.getWindow().handle();
-       return GLFW.glfwGetMouseButton(handle, GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
+        return (SDLMouse.SDL_GetMouseState(null, null)
+                & SDLMouse.SDL_BUTTON_RMASK) != 0;
     }
 
     public boolean isShiftDown() {
