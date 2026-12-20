@@ -90,7 +90,7 @@ public class HudManager {
     }
 
     private void renderAll(GuiGraphicsExtractor drawContext, DeltaTracker counter) {
-        if (mc.options.hideGui) return;
+        if (mc.gui.hud.isHidden()) return;
         if (hudEditController == null) return;
         HudRenderContext ctx = new HudRenderContext(mc, drawContext, counter, config, hudEditController.isEditMode(), stateStore);
         for (HudElement element : elements.values()) {

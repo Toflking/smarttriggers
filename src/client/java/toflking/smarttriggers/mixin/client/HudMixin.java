@@ -1,6 +1,6 @@
 package toflking.smarttriggers.mixin.client;
 
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import toflking.smarttriggers.feature.trigger.source.ActionBarSource;
 import toflking.smarttriggers.feature.trigger.source.TitleSource;
 
-@Mixin(Gui.class)
-public class GuiMixin {
+@Mixin(Hud.class)
+public class HudMixin {
     @Inject(method = "setTitle", at = @At("HEAD"))
     private void onTitle(Component title, CallbackInfo ci) {
         TitleSource.handleTitleStatic(title);

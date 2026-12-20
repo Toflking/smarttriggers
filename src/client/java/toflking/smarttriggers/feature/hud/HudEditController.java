@@ -48,14 +48,14 @@ public class HudEditController {
        this.editMode = !this.editMode;
        if (this.editMode) {
            hudEditScreen = new HudEditScreen(parent, this, this::onScroll);
-           mc.setScreen(hudEditScreen);
+           mc.gui.setScreen(hudEditScreen);
            return;
        }
 
        this.hovered = null;
        this.dragging = null;
        mc.mouseHandler.grabMouse();
-       mc.setScreen(parent);
+       mc.gui.setScreen(parent);
        if (dirty) {
            ConfigIO.save(config);
            dirty = false;
@@ -70,9 +70,9 @@ public class HudEditController {
            lastRmbDown = isRmbDown();
            return;
        }
-       if (mc.screen != null && !(mc.screen instanceof HudEditScreen)) return;
-       if (mc.screen == null) {
-           mc.setScreen(hudEditScreen);
+       if (mc.gui.screen() != null && !(mc.gui.screen() instanceof HudEditScreen)) return;
+       if (mc.gui.screen() == null) {
+           mc.gui.setScreen(hudEditScreen);
        }
        if (mc.mouseHandler.isMouseGrabbed()) {
            mc.mouseHandler.releaseMouse();
@@ -218,7 +218,7 @@ public class HudEditController {
     }
 
     public void renderEditOverlay(HudRenderContext ctx) {
-       if (mc.screen != null && !(mc.screen instanceof HudEditScreen)) return;
+       if (mc.gui.screen() != null && !(mc.gui.screen() instanceof HudEditScreen)) return;
        ctx.getGuiGraphicsExtractor().text(ctx.getFont(), "Press Esc to exit, Left click to move, Right click to show/hide", 5, 5, 0xFFFFFFFF, false);
        for (HudElement element : hudManager.getElements().values()) {
            HudElementConfig ecfg = config.getHud().getOrCreateHudElementConfig(element);

@@ -3,7 +3,7 @@
 	"package": "toflking.smarttriggers.mixin.client",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
-      "GuiMixin"
+      "HudMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

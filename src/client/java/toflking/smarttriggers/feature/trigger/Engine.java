@@ -63,7 +63,7 @@ public class Engine implements RuntimeReloader {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, dedicated) -> dispatcher.register(
                 literal("smarttriggers")
                         .executes(ctx -> {
-                            mc.execute(() -> mc.setScreen(new TriggerRulesScreen(mc.screen, controller, this)));
+                            mc.execute(() -> mc.gui.setScreen(new TriggerRulesScreen(mc.gui.screen(), controller, this)));
                             return 1;
                         })
                         .then(literal("clear")

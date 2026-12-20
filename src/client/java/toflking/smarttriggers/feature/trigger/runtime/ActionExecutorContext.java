@@ -24,7 +24,7 @@ public class ActionExecutorContext {
     }
 
     public void showTitle(String title) {
-        TitleSource.runWithoutCapture(() -> mc.gui.setTitle(LegacyFormattingTextParser.parse(title)));
+        TitleSource.runWithoutCapture(() -> mc.gui.hud.setTitle(LegacyFormattingTextParser.parse(title)));
     }
 
     public void showActionBar(String actionBar) {

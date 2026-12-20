@@ -146,7 +146,7 @@ public class TriggerRulesScreen extends Screen implements TriggerRulesScreenHost
 
     @Override
     public void onClose() {
-        minecraft.setScreen(parent);
+        minecraft.gui.setScreen(parent);
     }
 
     @Override
