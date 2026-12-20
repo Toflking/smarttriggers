@@ -10,6 +10,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
+import org.jspecify.annotations.NonNull;
 import toflking.smarttriggers.core.config.ConfigIO;
 import toflking.smarttriggers.feature.trigger.RuntimeReloader;
 import toflking.smarttriggers.feature.trigger.enums.RuleInputType;
@@ -203,7 +204,7 @@ public class TriggerRulesScreen extends Screen implements TriggerRulesScreenHost
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
         clearOverlaySuggestions();
         String title = "Smart Trigger Configuration Screen";
         int titleX = (width - font.width(title)) / 2;
@@ -211,12 +212,12 @@ public class TriggerRulesScreen extends Screen implements TriggerRulesScreenHost
         if (validationSummary != null) {
             ctx.text(font, validationSummary, layout.contentLeft(), 8, 0xFFFF7070, false);
         }
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx);
         renderOverlaySuggestions(ctx);
     }
 
     @Override
-    public boolean keyPressed(KeyEvent keyInput) {
+    public boolean keyPressed(@NonNull KeyEvent keyInput) {
         if (ruleListWidget != null && ruleListWidget.keyPressed(keyInput)) {
             return true;
         }
@@ -224,7 +225,7 @@ public class TriggerRulesScreen extends Screen implements TriggerRulesScreenHost
     }
 
     @Override
-    public boolean keyReleased(KeyEvent keyInput) {
+    public boolean keyReleased(@NonNull KeyEvent keyInput) {
         if (ruleListWidget != null && ruleListWidget.keyReleased(keyInput)) {
             return true;
         }
@@ -232,7 +233,7 @@ public class TriggerRulesScreen extends Screen implements TriggerRulesScreenHost
     }
 
     @Override
-    public boolean charTyped(CharacterEvent charInput) {
+    public boolean charTyped(@NonNull CharacterEvent charInput) {
         if (ruleListWidget != null && ruleListWidget.charTyped(charInput)) {
             return true;
         }
@@ -350,15 +351,14 @@ public class TriggerRulesScreen extends Screen implements TriggerRulesScreenHost
 
     @Override
     public boolean isRightClick(net.minecraft.client.input.MouseButtonEvent click) {
-        return click.button() == 1;
+        return click.isRightMouse();
     }
 
     @Override
     public void playButtonClickSound() {
-        if (minecraft == null) {
-            return;
-        }
-        minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        minecraft.getSoundManager().play(
+                SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F)
+        );
     }
 
     @Override
@@ -413,7 +413,7 @@ public class TriggerRulesScreen extends Screen implements TriggerRulesScreenHost
     }
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
+    public boolean mouseClicked(@NonNull MouseButtonEvent click, boolean doubled) {
         if (!suggestionsOpened) return super.mouseClicked(click, doubled);
         if (!(click.x() >= overlaySuggestionsX && click.x() <= overlaySuggestionsX + overlaySuggestionsWidth && click.y() >= overlaySuggestionsY && click.y() <= overlaySuggestionsY + overlaySuggestionsHeight)) return super.mouseClicked(click, doubled);
         for (int i = 0; i < overlaySuggestions.size(); i++) {

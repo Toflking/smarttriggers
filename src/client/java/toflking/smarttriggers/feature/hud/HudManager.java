@@ -2,7 +2,6 @@ package toflking.smarttriggers.feature.hud;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
@@ -89,10 +88,10 @@ public class HudManager {
         hudEditController.onClientTick(ctx);
     }
 
-    private void renderAll(GuiGraphicsExtractor drawContext, DeltaTracker counter) {
+    private void renderAll(GuiGraphicsExtractor drawContext) {
         if (mc.gui.hud.isHidden()) return;
         if (hudEditController == null) return;
-        HudRenderContext ctx = new HudRenderContext(mc, drawContext, counter, config, hudEditController.isEditMode(), stateStore);
+        HudRenderContext ctx = new HudRenderContext(mc, drawContext, config, hudEditController.isEditMode(), stateStore);
         for (HudElement element : elements.values()) {
             HudElementConfig ecfg = config.getHud().getOrCreateHudElementConfig(element);
             Rect bounds = HudLayout.computeBounds(element, ecfg, ctx);

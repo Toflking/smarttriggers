@@ -10,6 +10,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
+import org.jspecify.annotations.NonNull;
 import toflking.smarttriggers.feature.trigger.enums.ActionType;
 import toflking.smarttriggers.feature.trigger.enums.TimerFormat;
 import toflking.smarttriggers.feature.trigger.ui.layout.TriggerRulesLayout;
@@ -124,12 +125,12 @@ public final class ActionEntry extends AbstractTriggerRuleEntry {
     }
 
     @Override
-    public Component getNarration() {
+    public @NonNull Component getNarration() {
         return Component.literal("Action " + (actionIndex + 1));
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor ctx, int mouseX, int mouseY, boolean hovered, float tickProgress) {
+    public void extractContent(GuiGraphicsExtractor ctx, boolean hovered) {
         int y = getY();
         ctx.text(host.textRenderer(), Component.literal((actionIndex + 1) + "."), host.layout().contentLeft() + TriggerRulesLayout.ACTION_INDEX_X, y + 7, 0xFFFFFFFF, false);
 
@@ -137,7 +138,7 @@ public final class ActionEntry extends AbstractTriggerRuleEntry {
         actionTypeButton.setWidth(host.layout().actionTypeWidth());
         actionTypeButton.setX(host.layout().actionTypeX());
         actionTypeButton.setY(y);
-        actionTypeButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+        actionTypeButton.extractRenderState(ctx);
         if (host.hasActionIssue(rule, actionIndex, ValidationField.ACTION_TYPE)) {
             host.drawErrorOutline(ctx, actionTypeButton);
         }
@@ -146,7 +147,7 @@ public final class ActionEntry extends AbstractTriggerRuleEntry {
         int[] fieldWidths = TriggerRulesUiSupport.computeFieldWidths(fieldSpecs, actionContentFieldWidth(), TriggerRulesLayout.ACTION_FIELD_GAP);
         for (int i = 0; i < fieldComponents.size(); i++) {
             int width = fieldWidths[i];
-            fieldComponents.get(i).extract(ctx, currentX, y, width, mouseX, mouseY, tickProgress);
+            fieldComponents.get(i).extract(ctx, currentX, y, width);
             ValidationField field = host.toValidationField(fieldSpecs.get(i));
             if (field != null && host.hasActionIssue(rule, actionIndex, field)) {
                 host.drawErrorOutline(ctx, fieldComponents.get(i).widget());
@@ -159,7 +160,7 @@ public final class ActionEntry extends AbstractTriggerRuleEntry {
             timerTypeButton.setWidth(TriggerRulesLayout.ACTION_TIMER_TYPE_WIDTH);
             timerTypeButton.setX(host.layout().actionTimerTypeButtonX());
             timerTypeButton.setY(y);
-            timerTypeButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            timerTypeButton.extractRenderState(ctx);
             if (host.hasActionIssue(rule, actionIndex, ValidationField.ACTION_TIMER_TYPE)) {
                 host.drawErrorOutline(ctx, timerTypeButton);
             }
@@ -168,17 +169,17 @@ public final class ActionEntry extends AbstractTriggerRuleEntry {
         if (previewButton != null) {
             previewButton.setX(actionPreviewButtonX());
             previewButton.setY(y);
-            previewButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            previewButton.extractRenderState(ctx);
         }
 
         if (removeButton != null) {
             removeButton.setX(host.layout().actionRemoveButtonX());
             removeButton.setY(y);
-            removeButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            removeButton.extractRenderState(ctx);
         }
         addButton.setX(host.layout().actionAddButtonX());
         addButton.setY(y);
-        addButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+        addButton.extractRenderState(ctx);
     }
 
     private ActionFieldComponent createFieldComponent(ActionFieldSpec spec) {
@@ -279,12 +280,12 @@ public final class ActionEntry extends AbstractTriggerRuleEntry {
             this.widget = widget;
         }
 
-        void extract(GuiGraphicsExtractor ctx, int x, int y, int width, int mouseX, int mouseY, float tickProgress) {
+        void extract(GuiGraphicsExtractor ctx, int x, int y, int width) {
             widget.setWidth(width);
             widget.setX(x);
             widget.setY(y);
             beforeRender();
-            widget.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            widget.extractRenderState(ctx);
         }
 
         AbstractWidget widget() {
@@ -324,8 +325,8 @@ public final class ActionEntry extends AbstractTriggerRuleEntry {
         }
 
         @Override
-        public void extract(GuiGraphicsExtractor ctx, int x, int y, int width, int mouseX, int mouseY, float tickProgress) {
-            super.extract(ctx, x, y, width, mouseX, mouseY, tickProgress);
+        public void extract(GuiGraphicsExtractor ctx, int x, int y, int width) {
+            super.extract(ctx, x, y, width);
             if (!field.isFocused() || suggestions.isEmpty()) {
                 host.setSuggestionsOpened(false);
                 return;

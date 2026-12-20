@@ -5,6 +5,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 import toflking.smarttriggers.feature.trigger.ui.screen.TriggerRulesScreenHost;
 import toflking.smarttriggers.feature.trigger.ui.state.RuleEditorState;
 import toflking.smarttriggers.feature.trigger.validation.ValidationField;
@@ -59,7 +60,7 @@ public final class RuleSummaryEntry extends AbstractTriggerRuleEntry {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor ctx, int mouseX, int mouseY, boolean hovered, float tickProgress) {
+    public void extractContent(@NonNull GuiGraphicsExtractor ctx, boolean hovered) {
         int y = getY();
         ruleNameField.setWidth(host.layout().summaryNameWidth());
         ruleNameField.setX(host.layout().contentLeft());
@@ -71,10 +72,10 @@ public final class RuleSummaryEntry extends AbstractTriggerRuleEntry {
         expandButton.setX(host.layout().summaryExpandX());
         expandButton.setY(y);
 
-        ruleNameField.extractRenderState(ctx, mouseX, mouseY, tickProgress);
-        enabledCheckbox.extractRenderState(ctx, mouseX, mouseY, tickProgress);
-        deleteButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
-        expandButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+        ruleNameField.extractRenderState(ctx);
+        enabledCheckbox.extractRenderState(ctx);
+        deleteButton.extractRenderState(ctx);
+        expandButton.extractRenderState(ctx);
 
         if (host.hasRuleIssue(rule, ValidationField.RULE_ID)) {
             host.drawErrorOutline(ctx, ruleNameField);

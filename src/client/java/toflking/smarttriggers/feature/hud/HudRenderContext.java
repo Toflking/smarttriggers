@@ -1,6 +1,5 @@
 package toflking.smarttriggers.feature.hud;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -12,18 +11,16 @@ public class HudRenderContext {
     private final Minecraft client;
     private final int screenWidth;
     private final int screenHeight;
-    private float tickDelta;
     private final Font font;
     private final ModConfig config;
     private final boolean editMode;
     private final TriggerStateStore stateStore;
 
-    public HudRenderContext(Minecraft client, GuiGraphicsExtractor guiGraphicsExtractor, DeltaTracker tickDelta, ModConfig config, boolean editMode, TriggerStateStore stateStore) {
+    public HudRenderContext(Minecraft client, GuiGraphicsExtractor guiGraphicsExtractor, ModConfig config, boolean editMode, TriggerStateStore stateStore) {
         this.client = client;
         this.guiGraphicsExtractor = guiGraphicsExtractor;
         this.screenWidth = Minecraft.getInstance().getWindow().getGuiScaledWidth();
         this.screenHeight = Minecraft.getInstance().getWindow().getGuiScaledHeight();
-        this.tickDelta = tickDelta.getGameTimeDeltaPartialTick(true);
         this.font = Minecraft.getInstance().font;
         this.config = config;
         this.editMode = editMode;
@@ -66,10 +63,6 @@ public class HudRenderContext {
 
     public Font getFont() {
         return font;
-    }
-
-    public float getTickDelta() {
-        return tickDelta;
     }
 
     public TriggerStateStore getStateStore() {

@@ -9,7 +9,7 @@ public final class RuleDividerEntry extends AbstractTriggerRuleEntry {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor ctx, int mouseX, int mouseY, boolean hovered, float tickProgress) {
+    public void extractContent(GuiGraphicsExtractor ctx, boolean hovered) {
         int centerY = getY() + (host.rowHeight() / 2);
         int left = host.layout().contentLeft();
         int right = host.layout().contentRight();

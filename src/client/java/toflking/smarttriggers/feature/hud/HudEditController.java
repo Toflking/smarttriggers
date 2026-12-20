@@ -7,7 +7,7 @@ import toflking.smarttriggers.core.config.ConfigIO;
 import toflking.smarttriggers.core.config.ModConfig;
 import toflking.smarttriggers.feature.hud.config.HudElementConfig;
 
-import static net.minecraft.util.Mth.clamp;
+import static java.lang.Math.clamp;
 import static net.minecraft.util.Mth.sign;
 
 public class HudEditController {
@@ -77,12 +77,8 @@ public class HudEditController {
        if (mc.mouseHandler.isMouseGrabbed()) {
            mc.mouseHandler.releaseMouse();
        }
-       int mouseX = Math.round((float) mc.mouseHandler.xpos());
-       int mouseY = Math.round((float) mc.mouseHandler.ypos());
-       int windowWidth = mc.getWindow().getWidth();
-       int windowHeight = mc.getWindow().getHeight();
-       scaledX = mouseX * ctx.getScreenWidth() / windowWidth;
-       scaledY = mouseY * ctx.getScreenHeight() / windowHeight;
+       scaledX = (int) Math.round(mc.mouseHandler.getScaledXPos(mc.getWindow()));
+       scaledY = (int) Math.round(mc.mouseHandler.getScaledYPos(mc.getWindow()));
        hovered = hudManager.findElementAt(scaledX, scaledY, ctx);
 
        boolean lmbDown = isLmbDown();

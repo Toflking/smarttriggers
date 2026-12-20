@@ -3,6 +3,7 @@ package toflking.smarttriggers.feature.hud;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 
 import java.util.function.DoubleConsumer;
 
@@ -27,7 +28,7 @@ public class HudEditScreen extends Screen {
 
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+    public void extractBackground(@NonNull GuiGraphicsExtractor context) {
     }
 
     @Override

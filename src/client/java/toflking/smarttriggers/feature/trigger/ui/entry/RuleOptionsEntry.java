@@ -87,7 +87,7 @@ public final class RuleOptionsEntry extends AbstractTriggerRuleEntry {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor ctx, int mouseX, int mouseY, boolean hovered, float tickProgress) {
+    public void extractContent(GuiGraphicsExtractor ctx, boolean hovered) {
         int y = getY();
         boolean textInput = rule.getInputType() == RuleInputType.TEXT;
         boolean unaryStateOperator = rule.getInputType() != RuleInputType.TEXT
@@ -99,54 +99,54 @@ public final class RuleOptionsEntry extends AbstractTriggerRuleEntry {
         TriggerRulesUiSupport.syncField(cooldownField, Objects.toString(rule.getCooldownString(), "0:00"));
         int x = host.layout().contentLeft();
         if (textInput) {
-            keyField.visible = false;
-            patternField.visible = true;
+            keyField.setVisible(false);
+            patternField.setVisible(true);
             patternField.active = true;
             patternField.setSuggestion(null);
             patternField.setHint(Component.literal("Pattern"));
             patternField.setWidth(host.layout().textPatternWidth());
             patternField.setX(x);
             patternField.setY(y);
-            patternField.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            patternField.extractRenderState(ctx);
             x += host.layout().textPatternWidth() + TriggerRulesLayout.ACTION_FIELD_GAP;
         } else {
-            keyField.visible = true;
+            keyField.setVisible(true);
             keyField.active = true;
             keyField.setWidth(host.layout().stateKeyWidth());
             keyField.setX(x);
             keyField.setY(y);
-            keyField.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            keyField.extractRenderState(ctx);
             x += host.layout().stateKeyWidth() + TriggerRulesLayout.ACTION_FIELD_GAP;
 
-            patternField.visible = !unaryStateOperator;
+            patternField.setVisible(!unaryStateOperator);
             patternField.active = !unaryStateOperator;
             if (!unaryStateOperator) {
                 patternField.setHint(Component.literal(rule.getInputType() == RuleInputType.FLAG ? "Value" : "Pattern"));
                 patternField.setWidth(host.layout().statePatternWidth());
                 patternField.setX(x);
                 patternField.setY(y);
-                patternField.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+                patternField.extractRenderState(ctx);
                 x += host.layout().statePatternWidth() + TriggerRulesLayout.ACTION_FIELD_GAP;
             }
         }
 
-        caseSensitiveCheckbox.visible = textInput;
+        caseSensitiveCheckbox.setVisible(textInput);
         caseSensitiveCheckbox.active = textInput;
         if (textInput) {
             caseSensitiveCheckbox.setX(x);
             caseSensitiveCheckbox.setY(y + 2);
-            caseSensitiveCheckbox.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            caseSensitiveCheckbox.extractRenderState(ctx);
         }
 
         cooldownField.setWidth(host.layout().cooldownFieldWidth());
         cooldownField.setX(host.layout().cooldownFieldX());
         cooldownField.setY(y);
-        cooldownField.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+        cooldownField.extractRenderState(ctx);
         cooldownTypeButton.setMessage(Component.literal(host.getCooldownTypeLabel(rule)));
         cooldownTypeButton.setWidth(TriggerRulesLayout.COOLDOWN_TIMER_TYPE_WIDTH);
         cooldownTypeButton.setX(host.layout().cooldownTypeButtonX());
         cooldownTypeButton.setY(y);
-        cooldownTypeButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+        cooldownTypeButton.extractRenderState(ctx);
 
         if (!textInput && host.hasRuleIssue(rule, ValidationField.RULE_KEY)) {
             host.drawErrorOutline(ctx, keyField);

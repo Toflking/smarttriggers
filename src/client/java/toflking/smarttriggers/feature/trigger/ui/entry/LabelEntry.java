@@ -13,7 +13,7 @@ public final class LabelEntry extends AbstractTriggerRuleEntry {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor ctx, int mouseX, int mouseY, boolean hovered, float tickProgress) {
+    public void extractContent(GuiGraphicsExtractor ctx, boolean hovered) {
         ctx.text(host.textRenderer(), label, host.layout().contentLeft(), getY() + 2, 0xFFFFFFFF, false);
     }
 }

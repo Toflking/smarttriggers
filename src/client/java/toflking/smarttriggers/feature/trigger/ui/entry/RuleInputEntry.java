@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 import toflking.smarttriggers.feature.trigger.enums.RuleInputType;
 import toflking.smarttriggers.feature.trigger.ui.screen.TriggerRulesScreenHost;
 import toflking.smarttriggers.feature.trigger.ui.state.RuleEditorState;
@@ -93,18 +94,18 @@ public final class RuleInputEntry extends AbstractTriggerRuleEntry {
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor ctx, int mouseX, int mouseY, boolean hovered, float tickProgress) {
+    public void extractContent(@NonNull GuiGraphicsExtractor ctx, boolean hovered) {
         int y = getY();
         inputTypeButton.setMessage(Component.literal(rule.getInputType().getDisplay()));
         inputTypeButton.setWidth(host.layout().inputButtonWidth());
         sourceOrOperatorButton.setMessage(Component.literal(host.getSourceButtonLabel(rule)));
         sourceOrOperatorButton.active = rule.getInputType() == RuleInputType.TEXT;
-        sourceOrOperatorButton.visible = rule.getInputType() == RuleInputType.TEXT;
+        sourceOrOperatorButton.setVisible(rule.getInputType() == RuleInputType.TEXT);
         sourceOrOperatorButton.setWidth(host.layout().compactButtonWidth());
         matchButton.setMessage(Component.literal(host.getMatchButtonLabel(rule)));
         matchButton.setWidth(host.layout().compactButtonWidth());
         matchButton.active = true;
-        matchButton.visible = true;
+        matchButton.setVisible(true);
 
         inputTypeButton.setX(host.layout().contentLeft());
         inputTypeButton.setY(y);
@@ -118,11 +119,11 @@ public final class RuleInputEntry extends AbstractTriggerRuleEntry {
             matchButton.setY(y);
         }
 
-        inputTypeButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+        inputTypeButton.extractRenderState(ctx);
         if (rule.getInputType() == RuleInputType.TEXT) {
-            sourceOrOperatorButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+            sourceOrOperatorButton.extractRenderState(ctx);
         }
-        matchButton.extractRenderState(ctx, mouseX, mouseY, tickProgress);
+        matchButton.extractRenderState(ctx);
 
         if (host.hasRuleIssue(rule, ValidationField.INPUT_TYPE)) {
             host.drawErrorOutline(ctx, inputTypeButton);
